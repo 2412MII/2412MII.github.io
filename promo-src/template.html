@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MII Virtual Lab — 看见公式发生。</title>
+  <meta name="description" content="MII Virtual Lab 高中理科虚拟实验室：7 间实验室、178 件可交互器材，把物理、化学、生物变成可以亲手操作的实时仿真实验。看见公式发生。" />
+  <meta name="theme-color" content="#040D20" />
+  <meta property="og:title" content="MII Virtual Lab — 看见公式发生。" />
+  <meta property="og:description" content="7 间实验室、178 件器材、37 条反应规则。拖一拖，公式就动了起来。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="@@FAVICON@@" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top">
+      <span>MII VIRTUAL LAB</span>
+      <span>高中理科 · 虚拟实验室</span>
+    </div>
+    <div class="preloader__center">
+      <span class="preloader__word">MII</span>
+      <span class="preloader__sub">MAKE SCIENCE HAPPEN</span>
+    </div>
+    <div class="preloader__bottom">
+      <div class="preloader__bar"><i id="preloaderBar"></i></div>
+      <span class="preloader__count" id="preloaderCount">000</span>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="MII Virtual Lab 首页">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="miibrand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4D8DFF"/>
+            <stop offset="1" stop-color="#1D4FD8"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#miibrand)"/>
+        <ellipse cx="20" cy="20" rx="15" ry="6.4" stroke="#EAF3FF" stroke-width="1.9" transform="rotate(-28 20 20)"/>
+        <ellipse cx="20" cy="20" rx="15" ry="6.4" stroke="#EAF3FF" stroke-width="1.9" transform="rotate(32 20 20)"/>
+        <circle cx="20" cy="20" r="4.2" fill="#FFD27A"/>
+        <circle cx="32.3" cy="12.8" r="2.4" fill="#FFFFFF"/>
+        <circle cx="9.2" cy="26.8" r="1.8" fill="#BFD9FF"/>
+      </svg>
+      <span class="brand__text">
+        <strong>MII</strong>
+        <span>VIRTUAL LAB<br/>虚拟实验室</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#idea"><i>01</i>理念</a>
+      <a href="#bench"><i>02</i>试玩</a>
+      <a href="#labs"><i>03</i>实验室</a>
+      <a href="#kit"><i>04</i>配置</a>
+      <a href="#download"><i>05</i>下载</a>
+    </nav>
+
+    <a class="header-cta magnetic" href="./index.html#/home" target="_blank" rel="noopener">
+      <span>进入实验室</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker">
+            <span class="pulse-dot"></span>
+            <span>高中理科 · 可交互仿真实验室</span>
+            <span class="hero__kicker-sep">/</span>
+            <span class="hero__kicker-en">VOL. 01 — 2026</span>
+          </p>
+
+          <h1 class="hero__title" id="heroTitle" aria-label="看见公式发生。">
+            <span class="line"><span class="line-in"><em class="title-note">See</em><span>看见</span></span></span>
+            <span class="line line--2"><span class="line-in"><span class="title-blue">公式</span><em class="title-en">in motion</em></span></span>
+            <span class="line line--3"><span class="line-in">发生<span class="title-dot">。</span></span></span>
+          </h1>
+
+          <p class="hero__lead">
+            把高中<strong>物理、化学、生物</strong>装进一块可以亲手操作的屏幕。<br class="br-desk"/>7 间实验室、178 件器材——拖一拖，公式就动了起来。
+          </p>
+
+          <div class="hero__actions" aria-label="下载 MII Virtual Lab">
+            <a class="dl-btn dl-btn--sm dl-btn--primary magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="windows">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+              <span>Download for Windows</span>
+            </a>
+            <a class="dl-btn dl-btn--sm magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="apple">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.54 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.782 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702"/></svg>
+              <span>get it on App Store</span>
+            </a>
+            <a class="dl-btn dl-btn--sm magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="google">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+              <span>get it on Google Play</span>
+            </a>
+          </div>
+          
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="orb-stage">
+            <div class="orb" id="orb" data-depth="0.035">
+              <svg class="orb__svg" viewBox="0 0 800 800">
+                <defs>
+                  <radialGradient id="orbBlue" cx="32%" cy="24%" r="84%">
+                    <stop offset="0" stop-color="#72ABFF"/>
+                    <stop offset=".46" stop-color="#4C8DFF"/>
+                    <stop offset="1" stop-color="#1D4FD8"/>
+                  </radialGradient>
+                  <linearGradient id="orbSheen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/>
+                    <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </linearGradient>
+                  <path id="orbitA" d="M 36,400 A 364,126 0 1,1 764,400 A 364,126 0 1,1 36,400"/>
+                  <path id="orbitB" d="M 54,400 A 346,104 0 1,1 746,400 A 346,104 0 1,1 54,400"/>
+                  <path id="textCircle" d="M 192,400 A 208,208 0 1,1 608,400 A 208,208 0 1,1 192,400"/>
+                </defs>
+
+                <!-- orbit rings -->
+                <g class="orb__orbit orb__orbit--a">
+                  <use href="#orbitA" fill="none" stroke="#7DB5FF" stroke-width="1.6" opacity=".62"/>
+                  <circle r="13" fill="#FFD27A" stroke="#040D20" stroke-width="2.5">
+                    <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#orbitA"/></animateMotion>
+                  </circle>
+                </g>
+                <g class="orb__orbit orb__orbit--b">
+                  <use href="#orbitB" fill="none" stroke="#5AD8F5" stroke-width="1.4" stroke-dasharray="3 9" opacity=".58"/>
+                  <circle r="8" fill="#5AD8F5" stroke="#040D20" stroke-width="2">
+                    <animateMotion dur="21s" repeatCount="indefinite" rotate="auto"><mpath href="#orbitB"/></animateMotion>
+                  </circle>
+                </g>
+
+                <!-- main disc -->
+                <circle cx="400" cy="400" r="246" fill="#020815" opacity=".55" transform="translate(10 16)"/>
+                <circle cx="400" cy="400" r="246" fill="url(#orbBlue)"/>
+                <circle cx="400" cy="400" r="246" fill="none" stroke="#B4D6FF" stroke-opacity=".42" stroke-width="1.2"/>
+                <circle cx="400" cy="400" r="214" fill="none" stroke="#EEF4FF" stroke-opacity=".2" stroke-width="1"/>
+                <circle cx="400" cy="400" r="162" fill="none" stroke="#EEF4FF" stroke-opacity=".14" stroke-width="1"/>
+
+                <!-- rotating circular type -->
+                <g class="orb__type">
+                  <text class="orb__typetext">
+                    <textPath href="#textCircle" startOffset="0">PHYSICS · CHEMISTRY · BIOLOGY · MATHEMATICS · CURIOSITY · </textPath>
+                  </text>
+                </g>
+
+                <!-- molecule sculpture -->
+                <g class="orb__mol">
+                  <g stroke="#EEF4FF" stroke-width="7" stroke-linecap="round">
+                    <line x1="400" y1="400" x2="400" y2="286"/>
+                    <line x1="400" y1="400" x2="300" y2="458"/>
+                    <line x1="400" y1="400" x2="500" y2="458"/>
+                    <line x1="400" y1="286" x2="486" y2="232" stroke-opacity=".72"/>
+                    <line x1="500" y1="458" x2="588" y2="408" stroke-opacity=".78"/>
+                    <line x1="300" y1="458" x2="246" y2="542" stroke-opacity=".62" stroke-dasharray="2 15"/>
+                    <line x1="384" y1="400" x2="384" y2="298" stroke-width="3" stroke-opacity=".6"/>
+                  </g>
+                  <circle cx="400" cy="400" r="39" fill="#EEF4FF"/>
+                  <circle cx="400" cy="400" r="17" fill="#1D4FD8"/>
+                  <circle cx="400" cy="286" r="47" fill="#E39A45"/>
+                  <circle cx="400" cy="286" r="47" fill="url(#orbSheen)"/>
+                  <circle cx="500" cy="458" r="32" fill="#5AD8F5"/>
+                  <circle cx="300" cy="458" r="28" fill="#EEF4FF"/>
+                  <circle cx="486" cy="232" r="16" fill="#7DB5FF"/>
+                  <circle cx="588" cy="408" r="19" fill="#EEF4FF"/>
+                  <circle cx="246" cy="542" r="11" fill="#FFD27A"/>
+                  <circle cx="486" cy="232" r="6" fill="#040D20" opacity=".72"/>
+                  <circle cx="588" cy="408" r="7" fill="#1D4FD8"/>
+                  <circle cx="400" cy="286" r="12" fill="#EEF4FF" opacity=".26"/>
+                </g>
+
+                <!-- glass highlight -->
+                <path d="M 196,318 A 228,228 0 0 1 292,184" fill="none" stroke="#EEF4FF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 606,500 A 228,228 0 0 1 566,560" fill="none" stroke="#EEF4FF" stroke-opacity=".24" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="chip chip--a" data-depth="0.09">
+              <img src="@@ICON:beaker@@" width="44" height="44" alt=""/>
+              <span><strong>基础化学</strong><small>64 件器材 · 37 条反应规则</small></span>
+            </div>
+            <div class="chip chip--b" data-depth="0.13">
+              <i class="chip__dot"></i>
+              <span><strong>实时演算</strong><small>LIVE SIMULATION · 0 插件</small></span>
+            </div>
+            <div class="chip chip--c" data-depth="0.07">
+              <span><strong>拖一拖，公式就动了</strong><small>DRAG · DROP · DISCOVER</small></span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <a class="scroll-cue" href="#idea" aria-label="向下滚动到理念部分">
+          <span class="scroll-cue__line"><i></i></span>
+          <span>向下滚动 · SCROLL TO EXPLORE</span>
+        </a>
+        <dl class="hero__facts">
+          <div><dt>LABS</dt><dd><strong>07</strong><span>间实验室</span></dd></div>
+          <div><dt>TOOLS</dt><dd><strong>178</strong><span>件器材</span></dd></div>
+          <div><dt>RULES</dt><dd><strong>37</strong><span>条反应规则</span></dd></div>
+          <div><dt>PLUGINS</dt><dd><strong>0</strong><span>个插件</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>PHYSICS</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span class="is-serif">Chemistry</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span>BIOLOGY</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span class="is-serif">Drag it. Change it. See it.</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span>MII VIRTUAL LAB</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+        </div>
+        <div class="marquee__group">
+          <span>PHYSICS</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span class="is-serif">Chemistry</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span>BIOLOGY</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span class="is-serif">Drag it. Change it. See it.</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <span>MII VIRTUAL LAB</span><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="idea" id="idea" data-header="light" aria-labelledby="ideaTitle">
+      <div class="section-meta">
+        <span><i>(01)</i> The Idea</span>
+        <span class="section-meta__mid">为什么是 MII Virtual Lab</span>
+        <span>SCROLL TO READ</span>
+      </div>
+
+      <h2 class="idea__statement" id="ideaTitle">
+        <span class="reveal-line"><span>我们不再用一张<span class="strike">静态的图</span>，</span></span>
+        <span class="reveal-line reveal-line--indent"><span>去解释一个<span class="hl">会动的世界</span>。</span></span>
+      </h2>
+
+      <div class="idea__body">
+        <aside class="idea__aside" data-reveal>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <defs><path id="sealPath" d="M 80,80 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"/></defs>
+              <circle cx="80" cy="80" r="78" fill="none" stroke="currentColor" stroke-width="1"/>
+              <text><textPath href="#sealPath" startOffset="0">NOT A VIDEO · NOT A SLIDESHOW · IT RESPONDS · </textPath></text>
+              <path d="M80 60v40M60 80h40" stroke="currentColor" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+          <p class="idea__aside-note">不是观看。<br/>是亲手。</p>
+        </aside>
+
+        <div class="idea__copy">
+          <p class="idea__lead" data-reveal>课本把世界总结成结论。<br/>我们想把结论，<em>重新变回问题。</em></p>
+          <div class="idea__cols">
+            <p data-reveal style="--delay:.08s">于是有了 MII Virtual Lab：一间装进浏览器的实验室。没有视频，没有预设动画——只有会回应你的器材。</p>
+            <p data-reveal style="--delay:.16s">把小车拖上斜面，它会自己滑下去；把酒精灯放到烧杯下面，温度一格一格往上走；把胶头滴管按进试剂瓶，再滴进烧杯，颜色就变了。每一种变化，都由前端仿真引擎实时算出来。</p>
+          </div>
+          <ul class="idea__tags" data-reveal style="--delay:.2s" aria-label="产品特点">
+            <li>教材同步</li>
+            <li>实时求解</li>
+            <li>拖拽联动</li>
+            <li>实验记录本</li>
+            <li>离线可用</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE BENCH ============ -->
+    <section class="bench" id="bench" data-header="dark" data-mode="physics" aria-labelledby="benchTitle">
+      <div class="section-meta section-meta--light">
+        <span><i>(02)</i> The Interactive Bench</span>
+        <span class="section-meta__mid">三分钟，先上手玩一玩</span>
+        <span>NO PLUGINS · NO LOGIN</span>
+      </div>
+
+      <div class="bench__head">
+        <h2 class="bench__title" id="benchTitle" data-reveal>别往下翻，<br/><span class="lime">先玩一下。</span></h2>
+        <div class="bench__head-copy" data-reveal style="--delay:.1s">
+          <p>三个真实的浏览器内模拟，全部实时演算。移动指针、点击画面——每一次操作，都会改变眼前的结果。</p>
+          <p class="bench__head-en">PICK AN EXPERIMENT <span aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+
+      <div class="bench__grid">
+        <div class="bench__left">
+          <div class="bench__tabs" role="tablist" aria-label="选择互动实验">
+            <button class="bench-tab is-active" type="button" role="tab" id="tab-physics" aria-selected="true" aria-controls="benchStage" data-mode="physics">
+              <span class="bench-tab__idx">01</span>
+              <span class="bench-tab__body"><strong>单摆波</strong><small>PHYSICS · PENDULUM WAVE</small></span>
+              <span class="bench-tab__mark" aria-hidden="true"></span>
+            </button>
+            <button class="bench-tab" type="button" role="tab" id="tab-chemistry" aria-selected="false" aria-controls="benchStage" data-mode="chemistry" tabindex="-1">
+              <span class="bench-tab__idx">02</span>
+              <span class="bench-tab__body"><strong>蓝色沉淀</strong><small>CHEMISTRY · PRECIPITATE</small></span>
+              <span class="bench-tab__mark" aria-hidden="true"></span>
+            </button>
+            <button class="bench-tab" type="button" role="tab" id="tab-biology" aria-selected="false" aria-controls="benchStage" data-mode="biology" tabindex="-1">
+              <span class="bench-tab__idx">03</span>
+              <span class="bench-tab__body"><strong>DNA 双螺旋</strong><small>BIOLOGY · DOUBLE HELIX</small></span>
+              <span class="bench-tab__mark" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="bench__info" id="benchInfo" aria-live="polite">
+            <div class="bench__info-top">
+              <span class="bench__index" id="benchIndex">01 / 03</span>
+              <span class="bench__en" id="benchEn">PENDULUM WAVE</span>
+            </div>
+            <h3 class="bench__exp" id="benchTitleSmall">单摆波</h3>
+            <p class="bench__desc" id="benchDesc">13 个摆长依次递增的单摆同时释放。频率的细微差异，让整齐的队列自己走出波浪。</p>
+            <div class="bench__formula">
+              <span>FORMULA</span>
+              <strong id="benchFormula">T = 2π √(L / g)</strong>
+            </div>
+            <div class="bench__readouts">
+              <span id="benchReadoutA">g = 9.80 m/s²</span>
+              <span id="benchReadoutB">N = 13 个单摆</span>
+            </div>
+            <button class="bench__action" id="benchAction" type="button">
+              <span id="benchActionText">重新起振</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bench__stage" id="benchStage" data-cursor="PLAY" role="tabpanel" aria-labelledby="tab-physics">
+          <canvas id="labCanvas" role="img" aria-label="互动实验画布：单摆波。点击画面重新起振。"></canvas>
+          <div class="bench__hud bench__hud--tl">
+            <span class="hud-tag"><i></i><span id="hudExp">EXP. 01 — PENDULUM WAVE</span></span>
+          </div>
+          <div class="bench__hud bench__hud--tr">
+            <span class="hud-live">LIVE SIMULATION</span>
+          </div>
+          <div class="bench__hud bench__hud--bl">
+            <span class="hud-hint" id="hudHint">MOVE TO SHAPE · CLICK TO RESET</span>
+          </div>
+          <div class="bench__hud bench__hud--br">
+            <span class="hud-value" id="hudValue">f₁ = 0.62 Hz</span>
+          </div>
+          <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
+        </div>
+      </div>
+
+      <div class="bench__steps">
+        <div><span>01 / MOVE</span><p>移动指针<br/><small>改变振幅 · 搅拌液体 · 倾斜视角</small></p></div>
+        <div><span>02 / CLICK</span><p>点击画面<br/><small>重新起振 · 滴加试剂 · 解旋 DNA</small></p></div>
+        <div><span>03 / OBSERVE</span><p>观察结果<br/><small>公式与读数即时更新，随时可以重来</small></p></div>
+      </div>
+    </section>
+
+    <!-- ============ SEVEN LABS ============ -->
+    <section class="labs" id="labs" data-header="light" aria-labelledby="labsTitle">
+      <div class="section-meta">
+        <span><i>(03)</i> Seven Labs</span>
+        <span class="section-meta__mid">七间实验室，同一个工作台</span>
+        <span>7 / 7 ONLINE</span>
+      </div>
+
+      <div class="labs__head">
+        <h2 class="labs__title" id="labsTitle" data-reveal>七间实验室，<br/><span class="hl-blue">一种好奇心。</span></h2>
+        <p class="labs__sub" data-reveal style="--delay:.1s">从单摆到电解池，从遗传方格到 PCR 电泳。每间实验室都有自己的器材、仿真引擎，以及可以随手调节的参数。<span>悬停查看，点击直接进入。</span></p>
+      </div>
+
+      <div class="labs__list" id="labsList">
+        <a class="lab-row" href="./index.html#/lab/phys-wave" target="_blank" rel="noopener" style="--accent:#5B9BFF">
+          <span class="lab-row__idx">01</span>
+          <span class="lab-row__name"><strong>声光热力实验室</strong><small>WAVES · OPTICS · THERMAL · MECHANICS</small></span>
+          <span class="lab-row__tag">看见声波，追踪光线，读懂热与力。</span>
+          <span class="lab-row__count">38 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:pendulum@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/phys-electric" target="_blank" rel="noopener" style="--accent:#5B9BFF">
+          <span class="lab-row__idx">02</span>
+          <span class="lab-row__name"><strong>电学实验室</strong><small>CIRCUITS · CURRENT · VOLTAGE</small></span>
+          <span class="lab-row__tag">接线、通电、读数，欧姆定律实时发生。</span>
+          <span class="lab-row__count">17 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:bulb@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/phys-em" target="_blank" rel="noopener" style="--accent:#5B9BFF">
+          <span class="lab-row__idx">03</span>
+          <span class="lab-row__name"><strong>电磁学实验室</strong><small>FIELDS · FORCES · INDUCTION</small></span>
+          <span class="lab-row__tag">场与运动耦合，粒子轨迹随参数改变。</span>
+          <span class="lab-row__count">12 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:magnet@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/chem-basic" target="_blank" rel="noopener" style="--accent:#FF9166">
+          <span class="lab-row__idx">04</span>
+          <span class="lab-row__name"><strong>基础化学实验室</strong><small>REACTIONS · TITRATION · SOLUTIONS</small></span>
+          <span class="lab-row__tag">拖一瓶试剂，看颜色、沉淀与气体即时出现。</span>
+          <span class="lab-row__count">64 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:flask@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/chem-industry" target="_blank" rel="noopener" style="--accent:#FF9166">
+          <span class="lab-row__idx">05</span>
+          <span class="lab-row__name"><strong>化工生产实验室</strong><small>PROCESS · MASS BALANCE · SCALE-UP</small></span>
+          <span class="lab-row__tag">在流程图上调参数，做一次物料衡算。</span>
+          <span class="lab-row__count">09 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:tower@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/bio-farm" target="_blank" rel="noopener" style="--accent:#4AD8A6">
+          <span class="lab-row__idx">06</span>
+          <span class="lab-row__name"><strong>遗传农场</strong><small>MENDEL · MORGAN · PUNNETT</small></span>
+          <span class="lab-row__tag">在农田里验证孟德尔与摩尔根。</span>
+          <span class="lab-row__count">08 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:pea@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="lab-row" href="./index.html#/lab/bio-micro" target="_blank" rel="noopener" style="--accent:#4AD8A6">
+          <span class="lab-row__idx">07</span>
+          <span class="lab-row__name"><strong>基础生物实验室</strong><small>CELLS · ENZYMES · PCR · MICROBES</small></span>
+          <span class="lab-row__tag">从细胞到分子，把生命过程放大。</span>
+          <span class="lab-row__count">30 件器材</span>
+          <img class="lab-row__icon" src="@@ICON:microscope@@" width="56" height="56" alt=""/>
+          <svg class="lab-row__arrow ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="labs__foot" data-reveal>
+        <p>不用记住七个入口。<br/>整个器材总库，随时可以搜。</p>
+        <a class="text-link magnetic" href="./index.html#/equipment" target="_blank" rel="noopener">
+          <span>打开完整器材总库</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ KIT / STATS ============ -->
+    <section class="kit" id="kit" data-header="dark" aria-labelledby="kitTitle">
+      <div class="section-meta section-meta--light">
+        <span><i>(04)</i> The Kit</span>
+        <span class="section-meta__mid">打开看看，里面有什么</span>
+        <span>178 / 178 OPERABLE</span>
+      </div>
+
+      <div class="kit__head">
+        <h2 class="kit__title" id="kitTitle" data-reveal>一间装得进书包的<br/><span class="lime-serif">实验室。</span></h2>
+        <p class="kit__sub" data-reveal style="--delay:.1s">不是素材包，也不是动画合集。每一件器材都有参数、读数与反馈，放在一起还会彼此联动。</p>
+      </div>
+
+      <div class="kit__stats">
+        <div class="kit-stat kit-stat--hero" data-reveal>
+          <div class="kit-stat__num"><span data-count="178">000</span><sup>件</sup></div>
+          <div class="kit-stat__meta">
+            <strong>课标器材</strong>
+            <p>物理 67 · 化学 73 · 生物 38。每一件都可拖拽、可调参、可联动，没有一件是摆设。</p>
+          </div>
+        </div>
+        <div class="kit__side">
+          <div class="kit-stat kit-stat--row" data-reveal style="--delay:.06s">
+            <div class="kit-stat__num"><span data-count="7" data-pad="2">00</span><sup>间</sup></div>
+            <div class="kit-stat__meta"><strong>实验室</strong><p>物理 3 · 化学 2 · 生物 2，覆盖必修与选择性必修。</p></div>
+          </div>
+          <div class="kit-stat kit-stat--row" data-reveal style="--delay:.12s">
+            <div class="kit-stat__num"><span data-count="37" data-pad="2">00</span><sup>条</sup></div>
+            <div class="kit-stat__meta"><strong>化学反应规则</strong><p>混合、加热、变色、沉淀、产气，现象实时演算。</p></div>
+          </div>
+          <div class="kit-stat kit-stat--row" data-reveal style="--delay:.18s">
+            <div class="kit-stat__num"><span data-count="18" data-pad="2">00</span><sup>类</sup></div>
+            <div class="kit-stat__meta"><strong>互动装置</strong><p>从电路求解器到 2D 刚体物理引擎，全部前端驱动。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit__strip" aria-label="部分器材贴图">
+        <div class="kit__strip-track">
+          <div class="kit__strip-group">
+            <figure><img src="@@ICON:pendulum@@" width="88" height="88" alt="单摆"/><figcaption>单摆</figcaption></figure>
+            <figure><img src="@@ICON:incline@@" width="88" height="88" alt="斜面"/><figcaption>斜面</figcaption></figure>
+            <figure><img src="@@ICON:bulb@@" width="88" height="88" alt="小灯泡"/><figcaption>小灯泡</figcaption></figure>
+            <figure><img src="@@ICON:switch@@" width="88" height="88" alt="开关"/><figcaption>开关</figcaption></figure>
+            <figure><img src="@@ICON:magnet@@" width="88" height="88" alt="磁铁"/><figcaption>磁铁</figcaption></figure>
+            <figure><img src="@@ICON:lens@@" width="88" height="88" alt="透镜"/><figcaption>透镜</figcaption></figure>
+            <figure><img src="@@ICON:beaker@@" width="88" height="88" alt="烧杯"/><figcaption>烧杯</figcaption></figure>
+            <figure><img src="@@ICON:flask@@" width="88" height="88" alt="锥形瓶"/><figcaption>锥形瓶</figcaption></figure>
+            <figure><img src="@@ICON:burette@@" width="88" height="88" alt="滴定管"/><figcaption>滴定管</figcaption></figure>
+            <figure><img src="@@ICON:reactor@@" width="88" height="88" alt="合成反应器"/><figcaption>反应器</figcaption></figure>
+            <figure><img src="@@ICON:tower@@" width="88" height="88" alt="精馏塔"/><figcaption>精馏塔</figcaption></figure>
+            <figure><img src="@@ICON:dna@@" width="88" height="88" alt="DNA"/><figcaption>DNA</figcaption></figure>
+            <figure><img src="@@ICON:microscope@@" width="88" height="88" alt="显微镜"/><figcaption>显微镜</figcaption></figure>
+            <figure><img src="@@ICON:pcr@@" width="88" height="88" alt="PCR 仪"/><figcaption>PCR 仪</figcaption></figure>
+            <figure><img src="@@ICON:petri-dish@@" width="88" height="88" alt="培养皿"/><figcaption>培养皿</figcaption></figure>
+            <figure><img src="@@ICON:pea@@" width="88" height="88" alt="豌豆"/><figcaption>豌豆</figcaption></figure>
+            <figure><img src="@@ICON:thermometer@@" width="88" height="88" alt="温度计"/><figcaption>温度计</figcaption></figure>
+            <figure><img src="@@ICON:spectrophotometer@@" width="88" height="88" alt="分光光度计"/><figcaption>分光光度计</figcaption></figure>
+          </div>
+          <div class="kit__strip-group" aria-hidden="true">
+            <figure><img src="@@ICON:pendulum@@" width="88" height="88" alt=""/><figcaption>单摆</figcaption></figure>
+            <figure><img src="@@ICON:incline@@" width="88" height="88" alt=""/><figcaption>斜面</figcaption></figure>
+            <figure><img src="@@ICON:bulb@@" width="88" height="88" alt=""/><figcaption>小灯泡</figcaption></figure>
+            <figure><img src="@@ICON:switch@@" width="88" height="88" alt=""/><figcaption>开关</figcaption></figure>
+            <figure><img src="@@ICON:magnet@@" width="88" height="88" alt=""/><figcaption>磁铁</figcaption></figure>
+            <figure><img src="@@ICON:lens@@" width="88" height="88" alt=""/><figcaption>透镜</figcaption></figure>
+            <figure><img src="@@ICON:beaker@@" width="88" height="88" alt=""/><figcaption>烧杯</figcaption></figure>
+            <figure><img src="@@ICON:flask@@" width="88" height="88" alt=""/><figcaption>锥形瓶</figcaption></figure>
+            <figure><img src="@@ICON:burette@@" width="88" height="88" alt=""/><figcaption>滴定管</figcaption></figure>
+            <figure><img src="@@ICON:reactor@@" width="88" height="88" alt=""/><figcaption>反应器</figcaption></figure>
+            <figure><img src="@@ICON:tower@@" width="88" height="88" alt=""/><figcaption>精馏塔</figcaption></figure>
+            <figure><img src="@@ICON:dna@@" width="88" height="88" alt=""/><figcaption>DNA</figcaption></figure>
+            <figure><img src="@@ICON:microscope@@" width="88" height="88" alt=""/><figcaption>显微镜</figcaption></figure>
+            <figure><img src="@@ICON:pcr@@" width="88" height="88" alt=""/><figcaption>PCR 仪</figcaption></figure>
+            <figure><img src="@@ICON:petri-dish@@" width="88" height="88" alt=""/><figcaption>培养皿</figcaption></figure>
+            <figure><img src="@@ICON:pea@@" width="88" height="88" alt=""/><figcaption>豌豆</figcaption></figure>
+            <figure><img src="@@ICON:thermometer@@" width="88" height="88" alt=""/><figcaption>温度计</figcaption></figure>
+            <figure><img src="@@ICON:spectrophotometer@@" width="88" height="88" alt=""/><figcaption>分光光度计</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit__note">
+        <span>+ 101 张手绘 SVG 贴图</span>
+        <span>+ 实验记录本，一键导出 JSON</span>
+        <span>+ 桌面端离线可用</span>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="download" id="download" data-header="light" aria-labelledby="downloadTitle">
+      <div class="download__bg" aria-hidden="true">MII</div>
+      <div class="section-meta">
+        <span><i>(05)</i> Get the Lab</span>
+        <span class="section-meta__mid">选一个入口，把实验室带走</span>
+        <span>V1.0.0 · 2026</span>
+      </div>
+
+      <div class="download__head">
+        <h2 class="download__title" id="downloadTitle" data-reveal>现在，轮到你<br/><span class="download__title-em">动手了。</span></h2>
+        <div class="download__head-side" data-reveal style="--delay:.1s">
+          <p>三个平台入口，同一间实验室。<br/>选一个顺手的，然后——去把公式弄响。</p>
+          <div class="download__seal" aria-hidden="true">
+            <svg viewBox="0 0 140 140">
+              <defs><path id="dlSeal" d="M 70,70 m -52,0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0"/></defs>
+              <circle cx="70" cy="70" r="68" fill="#040D20"/>
+              <text><textPath href="#dlSeal" startOffset="0">GET IT · TRY IT · BREAK IT · FIX IT · </textPath></text>
+              <path d="M70 48v42m-18-18 18 18 18-18" fill="none" stroke="#5AD8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="download__list" data-reveal>
+        <a class="dl-row dl-row--primary magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="windows">
+          <span class="dl-row__num">01</span>
+          <span class="dl-row__icon">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+          </span>
+          <span class="dl-row__label">Download for Windows</span>
+          <span class="dl-row__meta">Windows 10 / 11 · 64-bit · 78 MB <em>推荐</em></span>
+          <span class="dl-row__arrow">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+        <a class="dl-row magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="apple">
+          <span class="dl-row__num">02</span>
+          <span class="dl-row__icon">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.54 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.782 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702"/></svg>
+          </span>
+          <span class="dl-row__label">get it on App Store</span>
+          <span class="dl-row__meta">iPhone · iPad · iPadOS</span>
+          <span class="dl-row__arrow">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+        <a class="dl-row magnetic" href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer" data-platform="google">
+          <span class="dl-row__num">03</span>
+          <span class="dl-row__icon">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+          </span>
+          <span class="dl-row__label">get it on Google Play</span>
+          <span class="dl-row__meta">Android 8.0+ · Phone &amp; Tablet</span>
+          <span class="dl-row__arrow">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="download__foot">
+        <p><span class="pulse-dot"></span> v1.0.0 已就绪 · 无需注册即可使用</p>
+        <p class="download__disclaimer">点击任一按钮，将打开 <a href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer">Bilibili 发布影片 ↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-header="dark">
+    <div class="footer__top">
+      <div class="footer__note">
+        <p class="footer__eyebrow"><span>(06)</span> Stay curious</p>
+        <h2>为每一种好奇心，<br/>留一间实验室。</h2>
+        <a class="footer__cta magnetic" href="./index.html#/home" target="_blank" rel="noopener">
+          <span>直接在浏览器里打开</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3>Explore</h3>
+          <a href="#idea">理念</a>
+          <a href="#bench">互动实验</a>
+          <a href="#labs">七间实验室</a>
+          <a href="#kit">配置</a>
+        </div>
+        <div class="footer__col">
+          <h3>Product</h3>
+          <a href="./index.html#/home">打开实验室</a>
+          <a href="./index.html#/equipment">器材总库</a>
+          <a href="#download">下载入口</a>
+        </div>
+        <div class="footer__col">
+          <h3>Watch</h3>
+          <a href="https://www.bilibili.com/video/BV1GJ411x7h7" target="_blank" rel="noopener noreferrer">发布影片 ↗</a>
+          <span class="footer__tiny">Bilibili · BV1GJ411x7h7</span>
+          <span class="footer__clock" id="clock">SHANGHAI · --:--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__giant" aria-hidden="true">
+      <span>M</span><span>I</span><span class="footer__giant-i">I</span><span class="footer__giant-dot">.</span>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 MII VIRTUAL LAB · MADE BY 2412MII</span>
+      <span class="footer__bottom-mid">虚拟实验室 · 教学演示用简化模型</span>
+      <a href="#top" class="footer__top-link">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script>@@SCRIPT@@</script>
+</body>
+</html>
